@@ -1,0 +1,623 @@
+{% comment %}
+  Section contract.
+  Presents style links, feature details, bundle merchandising, reviews and FAQs.
+  @example
+  <!-- Add collection links, product-specific feature notes, verified reviews and store policies in the theme editor. -->
+{% endcomment %}
+
+{% liquid
+  assign features = section.blocks | where: 'type', 'feature'
+  assign reviews = section.blocks | where: 'type', 'review'
+  assign faqs = section.blocks | where: 'type', 'faq'
+  assign has_reviews = false
+  for review in reviews
+    if review.settings.quote != blank
+      assign has_reviews = true
+    endif
+  endfor
+
+  assign bundle_image = section.settings.bundle_image
+  if bundle_image == blank and section.settings.bundle_product != blank
+    assign bundle_image = section.settings.bundle_product.featured_image
+  endif
+
+  assign bundle_link = section.settings.bundle_link
+  if bundle_link == blank and section.settings.bundle_product != blank
+    assign bundle_link = section.settings.bundle_product.url
+  endif
+  if bundle_link == blank
+    assign bundle_link = routes.all_products_collection_url
+  endif
+%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<section
+  class="accessory-highlights section section--{{ section.settings.section_width }} color-{{ section.settings.color_scheme }} spacing-style"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="accessory-highlights__inner">
+    {% if features.size > 0 %}
+      <div class="accessory-feature-showcase" id="accessory-features-{{ section.id }}">
+        <div class="accessory-highlights__section-heading">
+          {% if section.settings.eyebrow != blank %}
+            <p class="accessory-highlights__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {% endif %}
+          {% if section.settings.heading != blank %}
+            <h2>{{ section.settings.heading | escape }}</h2>
+          {% endif %}
+          {% if section.settings.intro != blank %}
+            <p>{{ section.settings.intro | escape }}</p>
+          {% endif %}
+        </div>
+        <div class="accessory-feature-grid">
+          {% for block in features %}
+            <article class="accessory-feature-card" {{ block.shopify_attributes }}>
+              {% if block.settings.image != blank %}
+                {% assign feature_alt = block.settings.image.alt | default: block.settings.title %}
+                {{
+                  block.settings.image
+                  | image_url: width: 800
+                  | image_tag:
+                    width: block.settings.image.width,
+                    height: block.settings.image.height,
+                    widths: '320, 480, 640, 800',
+                    sizes: '(min-width: 990px) 22vw, (min-width: 750px) 45vw, 90vw',
+                    alt: feature_alt,
+                    loading: 'lazy',
+                    class: 'accessory-feature-card__image'
+                }}
+              {% else %}
+                <span class="accessory-feature-card__index" aria-hidden="true">
+                  {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}
+                </span>
+              {% endif %}
+              {% if block.settings.title != blank %}
+                <h3>{{ block.settings.title | escape }}</h3>
+              {% endif %}
+              {% if block.settings.description != blank %}
+                <div class="accessory-feature-card__description">{{ block.settings.description }}</div>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if section.settings.bundle_heading != blank or section.settings.bundle_copy != blank %}
+      <div class="accessory-bundle">
+        <div class="accessory-bundle__content">
+          {% if section.settings.bundle_eyebrow != blank %}
+            <p class="accessory-highlights__eyebrow">{{ section.settings.bundle_eyebrow | escape }}</p>
+          {% endif %}
+          {% if section.settings.bundle_heading != blank %}
+            <h2>{{ section.settings.bundle_heading | escape }}</h2>
+          {% endif %}
+          {% if section.settings.bundle_copy != blank %}
+            <p>{{ section.settings.bundle_copy | escape }}</p>
+          {% endif %}
+          <a class="button accessory-bundle__button" href="{{ bundle_link }}">
+            {{ section.settings.bundle_button | default: 'Explore accessories' | escape }}
+          </a>
+        </div>
+        {% if bundle_image != blank %}
+          {% assign bundle_alt = bundle_image.alt | default: section.settings.bundle_heading %}
+          {{
+            bundle_image
+            | image_url: width: 1200
+            | image_tag:
+              width: bundle_image.width,
+              height: bundle_image.height,
+              widths: '480, 720, 960, 1200',
+              sizes: '(min-width: 750px) 45vw, 100vw',
+              alt: bundle_alt,
+              loading: 'lazy',
+              class: 'accessory-bundle__image'
+          }}
+        {% else %}
+          <div class="accessory-bundle__visual" aria-hidden="true">
+            <span>+</span>
+            <span>+</span>
+            <span class="accessory-bundle__visual-case"></span>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if has_reviews %}
+      <div class="accessory-reviews">
+        {% if section.settings.reviews_heading != blank %}
+          <div class="accessory-highlights__section-heading">
+            <p class="accessory-highlights__eyebrow">{{ section.settings.reviews_eyebrow | escape }}</p>
+            <h2>{{ section.settings.reviews_heading | escape }}</h2>
+          </div>
+        {% endif %}
+        <div class="accessory-review-grid">
+          {% for block in reviews %}
+            {% if block.settings.quote != blank %}
+              <figure class="accessory-review-card" {{ block.shopify_attributes }}>
+                <blockquote>{{ block.settings.quote | escape }}</blockquote>
+                <figcaption>
+                  <span class="accessory-review-card__rating" aria-label="{{ 'accessibility.rating' | t: rating: block.settings.rating }}">
+                    {% for star in (1..5) %}
+                      {% if forloop.index <= block.settings.rating %}★{% endif %}
+                    {% endfor %}
+                  </span>
+                  {% if block.settings.customer_name != blank %}
+                    <span class="accessory-review-card__customer">{{ block.settings.customer_name | escape }}</span>
+                  {% endif %}
+                </figcaption>
+              </figure>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if faqs.size > 0 %}
+      <div class="accessory-faq">
+        {% if section.settings.faq_heading != blank %}
+          <div class="accessory-highlights__section-heading">
+            <p class="accessory-highlights__eyebrow">{{ section.settings.faq_eyebrow | escape }}</p>
+            <h2>{{ section.settings.faq_heading | escape }}</h2>
+          </div>
+        {% endif %}
+        <div class="accessory-faq__list">
+          {% for block in faqs %}
+            {% if block.settings.question != blank and block.settings.answer != blank %}
+              <details class="accessory-faq__item" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.question | escape }}</summary>
+                <div class="accessory-faq__answer">{{ block.settings.answer }}</div>
+              </details>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .accessory-highlights__inner {
+    display: grid;
+    gap: clamp(40px, 8vw, 88px);
+    width: 100%;
+    max-width: var(--normal-page-width);
+    margin-inline: auto;
+  }
+
+  .accessory-highlights__section-heading {
+    max-width: 42rem;
+    margin-block-end: 22px;
+  }
+
+  .accessory-highlights__section-heading h2,
+  .accessory-bundle h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 7vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .accessory-highlights__section-heading > p:last-child,
+  .accessory-bundle__content > p:not(.accessory-highlights__eyebrow) {
+    margin: 12px 0 0;
+    line-height: 1.55;
+  }
+
+  .accessory-highlights__eyebrow {
+    margin: 0 0 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .accessory-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .accessory-feature-card {
+    min-width: 0;
+    min-height: 178px;
+    padding: 16px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    border-radius: 16px;
+    background: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+  }
+
+  .accessory-feature-card__index {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    margin-block-end: 28px;
+    place-items: center;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-20));
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .accessory-feature-card__image {
+    width: 100%;
+    aspect-ratio: 1.5;
+    margin-block-end: 16px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .accessory-feature-card h3 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .accessory-feature-card__description {
+    margin-block-start: 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .accessory-feature-card__description p {
+    margin: 0;
+  }
+
+  .accessory-bundle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    border-radius: 20px;
+    background: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+  }
+
+  .accessory-bundle__content {
+    padding: clamp(22px, 6vw, 48px);
+  }
+
+  .accessory-bundle__button {
+    min-height: 48px;
+    margin-block-start: 20px;
+  }
+
+  .accessory-bundle__image,
+  .accessory-bundle__visual {
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    object-fit: cover;
+  }
+
+  .accessory-bundle__visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+    font-size: 1.5rem;
+  }
+
+  .accessory-bundle__visual-case {
+    display: block;
+    width: 76px;
+    height: 142px;
+    border: 2px solid currentColor;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 5px rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    transform: rotate(-8deg);
+  }
+
+  .accessory-review-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .accessory-review-card {
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    border-radius: 16px;
+  }
+
+  .accessory-review-card blockquote {
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .accessory-review-card figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin-block-start: 18px;
+    font-size: 0.875rem;
+  }
+
+  .accessory-review-card__rating {
+    color: var(--color-foreground);
+    letter-spacing: 0.08em;
+  }
+
+  .accessory-review-card__customer {
+    font-weight: 700;
+  }
+
+  .accessory-faq__list {
+    border-block-start: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-20));
+  }
+
+  .accessory-faq__item {
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-20));
+  }
+
+  .accessory-faq__item summary {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .accessory-faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accessory-faq__item summary::after {
+    content: '+';
+    flex: 0 0 auto;
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+
+  .accessory-faq__item[open] summary::after {
+    content: '−';
+  }
+
+  .accessory-faq__answer {
+    max-width: 48rem;
+    padding: 0 0 18px;
+    line-height: 1.55;
+  }
+
+  .accessory-faq__answer p {
+    margin: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .accessory-feature-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .accessory-feature-card {
+      min-height: 230px;
+      padding: 22px;
+    }
+
+    .accessory-bundle {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    }
+
+    .accessory-bundle__image,
+    .accessory-bundle__visual {
+      min-height: 340px;
+    }
+
+    .accessory-review-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.accessory_highlights",
+  "max_blocks": 30,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "t:names.accessory_feature",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:settings.image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:settings.text"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "t:names.accessory_review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "t:settings.text"
+        },
+        {
+          "type": "text",
+          "id": "customer_name",
+          "label": "t:settings.label"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:settings.label",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "t:names.accessory_faq",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:settings.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:settings.text"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.label",
+      "default": "Designed around your everyday"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Protection with a better feel."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:settings.text",
+      "default": "Explore case finishes, device fit and useful add-ons in one place."
+    },
+    {
+      "type": "text",
+      "id": "bundle_eyebrow",
+      "label": "t:settings.label",
+      "default": "Complete your setup"
+    },
+    {
+      "type": "text",
+      "id": "bundle_heading",
+      "label": "t:settings.heading",
+      "default": "A little more coverage."
+    },
+    {
+      "type": "textarea",
+      "id": "bundle_copy",
+      "label": "t:settings.text",
+      "default": "Pair a back cover with screen or lens protection, or browse magnetic accessories made for your setup."
+    },
+    {
+      "type": "product",
+      "id": "bundle_product",
+      "label": "t:settings.product"
+    },
+    {
+      "type": "image_picker",
+      "id": "bundle_image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "text",
+      "id": "bundle_button",
+      "label": "t:settings.button",
+      "default": "Explore accessories"
+    },
+    {
+      "type": "url",
+      "id": "bundle_link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "text",
+      "id": "reviews_eyebrow",
+      "label": "t:settings.label",
+      "default": "Real feedback"
+    },
+    {
+      "type": "text",
+      "id": "reviews_heading",
+      "label": "t:settings.heading",
+      "default": "From the community"
+    },
+    {
+      "type": "text",
+      "id": "faq_eyebrow",
+      "label": "t:settings.label",
+      "default": "Good to know"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "t:settings.heading",
+      "default": "A few quick answers."
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.accessory_highlights",
+      "category": "t:categories.custom"
+    }
+  ]
+}
+{% endschema %}
