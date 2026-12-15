@@ -21,6 +21,7 @@
     size-style
     {{ block_settings.style_class }}
     {{ block_settings.style_class }}--{{ block.id }}
+    {% if block_settings.button_size == 'small' and block_settings.style_class != 'link' %}button--small{% endif %}
   "
   style="{% render 'size-style', settings: block_settings %}"
   {%- if block_settings.open_in_new_tab -%}
@@ -33,6 +34,13 @@
 </a>
 
 {% stylesheet %}
+  .button--small {
+    --button-padding-block: 10px;
+    --button-padding-inline: 20px;
+
+    font-size: var(--font-size--sm, 0.875rem);
+  }
+
   .link {
     text-decoration: none;
     text-decoration-color: currentcolor;

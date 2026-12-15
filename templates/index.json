@@ -8,74 +8,313 @@
  * ------------------------------------------------------------
  */{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "accessory-hero",
+    "trust_ticker": {
+      "type": "marquee",
       "blocks": {
-        "style_magsafe": {
-          "type": "style_link",
-          "name": "MagSafe pouches",
+        "ticker_0": {
+          "type": "text",
           "settings": {
-            "label": "MagSafe pouches"
+            "text": "<p>New arrivals weekly</p>",
+            "type_preset": "custom",
+            "width": "fit-content",
+            "wrap": "nowrap",
+            "case": "uppercase",
+            "font_size": "0.8125rem",
+            "letter_spacing": "loose"
           }
         },
-        "style_clear": {
-          "type": "style_link",
-          "name": "Clear cases",
+        "ticker_1": {
+          "type": "text",
           "settings": {
-            "label": "Clear cases"
+            "text": "<p>Secure checkout</p>",
+            "type_preset": "custom",
+            "width": "fit-content",
+            "wrap": "nowrap",
+            "case": "uppercase",
+            "font_size": "0.8125rem",
+            "letter_spacing": "loose"
           }
         },
-        "style_matte": {
-          "type": "style_link",
-          "name": "Matte soft-touch",
+        "ticker_2": {
+          "type": "text",
           "settings": {
-            "label": "Matte soft-touch"
+            "text": "<p>Cash on delivery available</p>",
+            "type_preset": "custom",
+            "width": "fit-content",
+            "wrap": "nowrap",
+            "case": "uppercase",
+            "font_size": "0.8125rem",
+            "letter_spacing": "loose"
           }
         },
-        "style_rugged": {
-          "type": "style_link",
-          "name": "Rugged protection",
+        "ticker_3": {
+          "type": "text",
           "settings": {
-            "label": "Rugged protection"
+            "text": "<p>Loved by 1000+ customers</p>",
+            "type_preset": "custom",
+            "width": "fit-content",
+            "wrap": "nowrap",
+            "case": "uppercase",
+            "font_size": "0.8125rem",
+            "letter_spacing": "loose"
           }
         },
-        "style_wallet": {
-          "type": "style_link",
-          "name": "Wallet covers",
+        "ticker_4": {
+          "type": "text",
           "settings": {
-            "label": "Wallet covers"
+            "text": "<p>Design your own custom case</p>",
+            "type_preset": "custom",
+            "width": "fit-content",
+            "wrap": "nowrap",
+            "case": "uppercase",
+            "font_size": "0.8125rem",
+            "letter_spacing": "loose"
           }
         },
-        "style_lens": {
-          "type": "style_link",
-          "name": "Lens and screen",
+        "ticker_5": {
+          "type": "text",
           "settings": {
-            "label": "Lens and screen"
+            "text": "<p>10% off orders over ₹600 · code NEW10</p>",
+            "type_preset": "custom",
+            "width": "fit-content",
+            "wrap": "nowrap",
+            "case": "uppercase",
+            "font_size": "0.8125rem",
+            "letter_spacing": "loose"
+          }
+        },
+        "ticker_6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pay online and save ₹40 on delivery</p>",
+            "type_preset": "custom",
+            "width": "fit-content",
+            "wrap": "nowrap",
+            "case": "uppercase",
+            "font_size": "0.8125rem",
+            "letter_spacing": "loose"
           }
         }
       },
       "block_order": [
-        "style_magsafe",
-        "style_clear",
-        "style_matte",
-        "style_rugged",
-        "style_wallet",
-        "style_lens"
+        "ticker_0",
+        "ticker_1",
+        "ticker_2",
+        "ticker_3",
+        "ticker_4",
+        "ticker_5",
+        "ticker_6"
       ],
-      "name": "Everyday protection",
       "settings": {
-        "eyebrow": "Cases, covers and essentials",
-        "heading": "A better case for every day.",
-        "description": "Find a back cover that fits your phone, your style and your everyday carry.",
-        "button_label": "Shop back covers",
-        "style_links_heading": "Shop by style",
-        "section_width": "page-width",
-        "color_scheme": "scheme-1",
-        "padding-block-start": 32,
-        "padding-block-end": 28
+        "color_scheme": "scheme-5",
+        "padding-block-start": 12,
+        "padding-block-end": 12
       }
     },
-    "product_list_fa6P9H": {
+    "hero_main": {
+      "type": "hero",
+      "blocks": {
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "text": "<p>NEW SEASON</p>",
+            "type_preset": "paragraph",
+            "max_width": "narrow"
+          }
+        },
+        "heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>Ready to wear</h1>",
+            "type_preset": "h1",
+            "max_width": "narrow"
+          }
+        },
+        "subheading": {
+          "type": "text",
+          "settings": {
+            "text": "<p>New cases, fresh off the rail</p>",
+            "max_width": "narrow",
+            "padding-block-end": 12
+          }
+        },
+        "button": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Shop by model",
+            "link": "shopify://collections/all",
+            "button_size": "small"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "heading",
+        "subheading",
+        "button"
+      ],
+      "settings": {
+        "horizontal_alignment_flex_direction_column": "center",
+        "gap": 8,
+        "section_height": "small",
+        "color_scheme": "scheme-5",
+        "padding-block-start": 16,
+        "padding-block-end": 16,
+        "toggle_overlay": true,
+        "overlay_style": "gradient"
+      }
+    },
+    "shop_by_model": {
+      "type": "collection-list",
+      "blocks": {
+        "group_Lg9LkF": {
+          "type": "group",
+          "name": "t:names.header",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_bc98Wh": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p><strong>SHOP BY MODEL</strong></p><h3>Find cases for your phone</h3><p>Pick your phone's brand, then your model.</p>",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 16,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {},
+              "block_order": []
+            }
+          },
+          "block_order": [
+            "text_bc98Wh"
+          ]
+        },
+        "static-collection-card": {
+          "type": "_collection-card",
+          "name": "t:names.collection_card",
+          "static": true,
+          "settings": {
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "placement": "below_image",
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 15,
+            "border_radius": 12
+          },
+          "blocks": {
+            "collection-card-image": {
+              "type": "_collection-card-image",
+              "name": "t:names.collection_card_image",
+              "static": true,
+              "settings": {
+                "image_ratio": "landscape",
+                "border_radius": 12
+              },
+              "blocks": {},
+              "block_order": []
+            },
+            "collection-title": {
+              "type": "collection-title",
+              "name": "t:names.collection_title",
+              "settings": {
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "background": false,
+                "background_color": "#ffffff",
+                "padding-block-start": 8,
+                "padding-block-end": 12,
+                "padding-inline-start": 4,
+                "padding-inline-end": 4,
+                "show_model_count": true
+              },
+              "blocks": {},
+              "block_order": []
+            }
+          },
+          "block_order": [
+            "collection-title"
+          ]
+        }
+      },
+      "block_order": [
+        "group_Lg9LkF"
+      ],
+      "settings": {
+        "collection_list": [
+          "apple",
+          "samsung",
+          "vivo",
+          "oppo",
+          "redmi",
+          "oneplus"
+        ],
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "columns": 6,
+        "mobile_columns": "3",
+        "columns_gap": 8,
+        "rows_gap": 8,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 12,
+        "color_scheme": "",
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "max_collections": 6
+      }
+    },
+    "best_sellers": {
       "type": "product-list",
       "blocks": {
         "static-header": {
@@ -116,11 +355,11 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>Featured back covers</h3>",
+                "text": "<h3>Best Sellers</h3><p>The designs customers pick most</p>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h4",
+                "type_preset": "rte",
                 "font": "var(--font-body--family)",
                 "font_size": "",
                 "line_height": "normal",
@@ -166,14 +405,14 @@
             "product_card_gap": 4,
             "inherit_color_scheme": true,
             "color_scheme": "",
-            "border": "none",
+            "border": "solid",
             "border_width": 1,
-            "border_opacity": 100,
+            "border_opacity": 10,
             "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-block-start": 12,
+            "padding-block-end": 12,
+            "padding-inline-start": 12,
+            "padding-inline-end": 12
           },
           "blocks": {
             "product_card_gallery_677WP3": {
@@ -236,7 +475,8 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "show_savings": true
               },
               "blocks": {}
             },
@@ -264,15 +504,15 @@
       },
       "name": "Featured collection",
       "settings": {
-        "collection": "all",
+        "collection": "best-sellers",
         "layout_type": "grid",
         "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 3,
+        "max_products": 8,
+        "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "48cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
+        "columns_gap": 0,
+        "rows_gap": 0,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
@@ -283,98 +523,669 @@
         "padding-block-end": 48
       }
     },
-    "accessory_highlights": {
-      "type": "accessory-highlights",
+    "new_arrivals": {
+      "type": "product-list",
       "blocks": {
-        "feature_fit": {
-          "type": "feature",
-          "name": "Find your exact fit",
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
           "settings": {
-            "title": "Find your exact fit",
-            "description": "<p>Choose the precise phone model before selecting a finish. Case fit is specific to the device model.</p>"
-          }
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>New Arrivals</h3><p>Fresh off the rail</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
         },
-        "feature_protection": {
-          "type": "feature",
-          "name": "Choose your protection",
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
           "settings": {
-            "title": "Choose your protection",
-            "description": "<p>Explore clear, magnetic, soft-touch and rugged styles to match how you use your phone.</p>"
-          }
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 10,
+            "border_radius": 0,
+            "padding-block-start": 12,
+            "padding-block-end": 12,
+            "padding-inline-start": 12,
+            "padding-inline-end": 12
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "show_savings": true
+              },
+              "blocks": {}
+            },
+            "swatches_home": {
+              "type": "swatches",
+              "settings": {
+                "product_swatches_alignment": "flex-start",
+                "product_swatches_alignment_mobile": "flex-start",
+                "hide_padding": false,
+                "product_swatches_padding_top": 4,
+                "product_swatches_padding_bottom": 0,
+                "product_swatches_padding_left": 0,
+                "product_swatches_padding_right": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4",
+            "swatches_home"
+          ]
+        }
+      },
+      "name": "Featured collection",
+      "settings": {
+        "collection": "new-arrivals",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "48cqw",
+        "columns_gap": 0,
+        "rows_gap": 0,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "collections": {
+      "type": "collection-list",
+      "blocks": {
+        "group_Lg9LkF": {
+          "type": "group",
+          "name": "t:names.header",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_bc98Wh": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<h3>Collections</h3>",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 16,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {},
+              "block_order": []
+            }
+          },
+          "block_order": [
+            "text_bc98Wh"
+          ]
         },
-        "feature_setup": {
-          "type": "feature",
-          "name": "Finish the setup",
+        "static-collection-card": {
+          "type": "_collection-card",
+          "name": "t:names.collection_card",
+          "static": true,
           "settings": {
-            "title": "Finish the setup",
-            "description": "<p>Add screen or lens protection and a compatible magnetic accessory to complete your setup.</p>"
-          }
-        },
-        "feature_finish": {
-          "type": "feature",
-          "name": "Make it yours",
-          "settings": {
-            "title": "Make it yours",
-            "description": "<p>Choose a finish that feels right in your hand and works with your everyday carry.</p>"
-          }
-        },
-        "faq_model": {
-          "type": "faq",
-          "name": "How do I find the right phone model?",
-          "settings": {
-            "question": "How do I find the right phone model?",
-            "answer": "<p>Check your phone settings for its exact model name before choosing a case. Fit and camera cut-outs are model-specific.</p>"
-          }
-        },
-        "faq_magsafe": {
-          "type": "faq",
-          "name": "Will a magnetic case work with my charger?",
-          "settings": {
-            "question": "Will a magnetic case work with my charger?",
-            "answer": "<p>Compatibility varies by case and device. Check the product details before pairing a case with a charger or mount.</p>"
-          }
-        },
-        "faq_returns": {
-          "type": "faq",
-          "name": "How do returns work?",
-          "settings": {
-            "question": "How do returns work?",
-            "answer": "<p>Return eligibility and timing follow the store's posted return policy. Review the policy linked in the footer before ordering.</p>"
-          }
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "placement": "below_image",
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 15,
+            "border_radius": 12
+          },
+          "blocks": {
+            "collection-card-image": {
+              "type": "_collection-card-image",
+              "name": "t:names.collection_card_image",
+              "static": true,
+              "settings": {
+                "image_ratio": "square",
+                "border_radius": 12
+              },
+              "blocks": {},
+              "block_order": []
+            },
+            "collection-title": {
+              "type": "collection-title",
+              "name": "t:names.collection_title",
+              "settings": {
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "background": false,
+                "background_color": "#ffffff",
+                "padding-block-start": 8,
+                "padding-block-end": 12,
+                "padding-inline-start": 4,
+                "padding-inline-end": 4
+              },
+              "blocks": {},
+              "block_order": []
+            }
+          },
+          "block_order": [
+            "collection-title"
+          ]
         }
       },
       "block_order": [
-        "feature_fit",
-        "feature_protection",
-        "feature_setup",
-        "feature_finish",
-        "faq_model",
-        "faq_magsafe",
-        "faq_returns"
+        "group_Lg9LkF"
       ],
-      "name": "Product details, setup and FAQ",
       "settings": {
-        "eyebrow": "Designed around your everyday",
-        "heading": "Protection with a better feel.",
-        "intro": "Explore case finishes, device fit and useful add-ons in one place.",
-        "bundle_eyebrow": "Complete your setup",
-        "bundle_heading": "A little more coverage.",
-        "bundle_copy": "Pair a back cover with screen or lens protection, or browse magnetic accessories made for your setup.",
-        "bundle_button": "Explore accessories",
-        "reviews_eyebrow": "Real feedback",
-        "reviews_heading": "From the community",
-        "faq_eyebrow": "Good to know",
-        "faq_heading": "A few quick answers.",
+        "collection_list": [],
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 8,
+        "rows_gap": 8,
+        "icons_style": "arrow",
+        "icons_shape": "none",
         "section_width": "page-width",
+        "gap": 12,
+        "color_scheme": "",
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "max_collections": 4
+      }
+    },
+    "it_girl_edit": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>The It Girl Edit</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "solid",
+            "border_width": 1,
+            "border_opacity": 10,
+            "border_radius": 0,
+            "padding-block-start": 12,
+            "padding-block-end": 12,
+            "padding-inline-start": 12,
+            "padding-inline-end": 12
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "show_savings": true
+              },
+              "blocks": {}
+            },
+            "swatches_home": {
+              "type": "swatches",
+              "settings": {
+                "product_swatches_alignment": "flex-start",
+                "product_swatches_alignment_mobile": "flex-start",
+                "hide_padding": false,
+                "product_swatches_padding_top": 4,
+                "product_swatches_padding_bottom": 0,
+                "product_swatches_padding_left": 0,
+                "product_swatches_padding_right": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4",
+            "swatches_home"
+          ]
+        }
+      },
+      "name": "Featured collection",
+      "settings": {
+        "collection": "it-girl",
+        "layout_type": "carousel",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "48cqw",
+        "columns_gap": 0,
+        "rows_gap": 0,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
         "color_scheme": "scheme-1",
-        "padding-block-start": 40,
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "instagram": {
+      "type": "section",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h3>Follow us on Instagram</h3>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {},
+          "block_order": []
+        },
+        "text": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "<p>See new drops and customer photos first.</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {},
+          "block_order": []
+        },
+        "button": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Follow",
+            "link": "https://www.instagram.com/",
+            "open_in_new_tab": true,
+            "style_class": "button",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {},
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 25,
+        "section_width": "page-width",
+        "section_height": "small",
+        "color_scheme": "scheme-3",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 48,
         "padding-block-end": 48
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H",
-    "accessory_highlights"
+    "trust_ticker",
+    "hero_main",
+    "shop_by_model",
+    "best_sellers",
+    "new_arrivals",
+    "collections",
+    "it_girl_edit",
+    "instagram"
   ]
 }

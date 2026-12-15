@@ -152,7 +152,7 @@
       "settings": {
         "section_width": "page-width",
         "gap": 20,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-5",
         "padding-block-start": 30,
         "padding-block-end": 30
       }
@@ -211,10 +211,20 @@
         "padding-block-start": 20,
         "padding-block-end": 48
       }
+    },
+    "mobile_tab_bar": {
+      "type": "mobile-tab-bar",
+      "settings": {}
+    },
+    "welcome_popup": {
+      "type": "welcome-popup",
+      "settings": {}
     }
   },
   "order": [
     "footer_m9NzUG",
-    "footer_utilities_jLGE8U"
+    "footer_utilities_jLGE8U",
+    "mobile_tab_bar",
+    "welcome_popup"
   ]
 }

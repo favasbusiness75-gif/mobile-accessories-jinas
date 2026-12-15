@@ -1,0 +1,53 @@
+{%- doc -%}
+  Renders the phone model picker on a product page and attaches the model to the product form.
+  The model list comes from the `device_models` theme setting.
+{%- enddoc -%}
+
+{%- assign product_form_id = 'BuyButtons-ProductForm-' | append: section.id -%}
+
+<div
+  class="spacing-style"
+  style="{% render 'spacing-style', settings: block.settings %}"
+  {{ block.shopify_attributes }}
+>
+  {% render 'device-picker', id_prefix: block.id, form_id: product_form_id %}
+</div>
+
+{% schema %}
+{
+  "name": "t:phone_case.device_picker",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:phone_case.device_picker",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

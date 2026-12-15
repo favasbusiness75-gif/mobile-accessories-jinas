@@ -1,0 +1,157 @@
+{%- doc -%}
+  Renders brand tabs and a phone model select. The chosen model is submitted as a line item property.
+  Models come from the `device_models` theme setting, one "Brand: Model, Model" line per brand.
+  Without JavaScript the select shows every brand as an option group; the tabs appear once the component loads.
+  A `?model=` URL parameter preselects a matching model.
+
+  @param {string} id_prefix - Unique id prefix for this instance, such as a block or section id
+  @param {string} [form_id] - Id of the product form when the select sits outside it
+
+  @example
+  {% render 'device-picker', id_prefix: block.id, form_id: 'BuyButtons-ProductForm-template--1__main' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign lines = settings.device_models | newline_to_br | split: '<br />'
+  assign model_label = 'phone_case.model' | t
+-%}
+
+<script
+  src="{{ 'device-picker.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<device-picker-component class="device-picker">
+  <fieldset
+    class="device-picker__brands"
+    ref="brands"
+    hidden
+  >
+    <legend class="device-picker__label">{{ 'phone_case.brand' | t }}</legend>
+    {%- for line in lines -%}
+      {%- assign brand = line | split: ':' | first | strip -%}
+      {%- if brand != blank -%}
+        <label class="device-picker__brand">
+          <input
+            type="radio"
+            class="visually-hidden"
+            name="{{ id_prefix }}-brand"
+            value="{{ brand | escape }}"
+            on:change="/selectBrand"
+          >
+          <span>{{ brand | escape }}</span>
+        </label>
+      {%- endif -%}
+    {%- endfor -%}
+  </fieldset>
+
+  <label
+    class="device-picker__label"
+    for="{{ id_prefix }}-model"
+  >
+    {{- model_label -}}
+  </label>
+  <div class="device-picker__select">
+    <select
+      id="{{ id_prefix }}-model"
+      class="field__input"
+      name="properties[{{ model_label | escape }}]"
+      ref="select"
+      required
+      {% if form_id != blank %}
+        form="{{ form_id }}"
+      {% endif %}
+    >
+      {%- for line in lines -%}
+        {%- assign parts = line | split: ':' -%}
+        {%- assign brand = parts.first | strip -%}
+        {%- if brand != blank and parts.size > 1 -%}
+          <optgroup label="{{ brand | escape }}">
+            {%- assign models = parts.last | split: ',' -%}
+            {%- for model in models -%}
+              {%- assign model = model | strip -%}
+              {%- if model != blank -%}
+                <option value="{{ model | escape }}">{{ model | escape }}</option>
+              {%- endif -%}
+            {%- endfor -%}
+          </optgroup>
+        {%- endif -%}
+      {%- endfor -%}
+    </select>
+    <span
+      class="svg-wrapper device-picker__caret"
+      aria-hidden="true"
+    >
+      {{- 'icon-caret.svg' | inline_asset_content -}}
+    </span>
+  </div>
+</device-picker-component>
+
+{% stylesheet %}
+  .device-picker {
+    display: grid;
+    gap: var(--gap-xs, 8px);
+    min-width: 0;
+  }
+
+  .device-picker__brands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xs, 8px);
+    margin: 0 0 var(--gap-xs, 8px);
+    padding: 0;
+    border: 0;
+  }
+
+  .device-picker__brands[hidden] {
+    display: none;
+  }
+
+  .device-picker__label {
+    flex-basis: 100%;
+    padding: 0;
+    font-weight: var(--font-weight-bold, 600);
+  }
+
+  .device-picker__brand span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 16px;
+    border: var(--style-border-width, 1px) solid rgb(var(--color-foreground-rgb) / var(--opacity-20));
+    border-radius: var(--style-border-radius-pills, 40px);
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: var(--font-size--sm, 0.875rem);
+  }
+
+  .device-picker__brand input:checked + span {
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+    border-color: var(--color-foreground);
+  }
+
+  .device-picker__brand input:focus-visible + span {
+    outline: var(--focus-outline-width, 2px) solid currentcolor;
+    outline-offset: var(--focus-outline-offset, 2px);
+  }
+
+  .device-picker__select {
+    position: relative;
+  }
+
+  .device-picker__select select {
+    width: 100%;
+    appearance: none;
+    padding-inline-end: 40px;
+  }
+
+  .device-picker__caret {
+    position: absolute;
+    inset-inline-end: 14px;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+{% endstylesheet %}

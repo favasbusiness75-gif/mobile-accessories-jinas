@@ -1,0 +1,328 @@
+{% comment %}
+  Section contract.
+  Welcome offer pop-up: a modal with a copyable discount code, a call to action and a dismiss link.
+  It opens once per browser after a short delay; closing it in any way stores the dismissal.
+  In the theme editor it opens only while the section is selected.
+  @example
+  <!-- Lives in the footer group; set the code, delay and button link in the section settings. -->
+{% endcomment %}
+
+{%- liquid
+  assign code = section.settings.code | escape
+-%}
+
+<script
+  src="{{ 'copy-to-clipboard.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+<script
+  src="{{ 'welcome-popup.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<welcome-popup-component
+  data-delay="{{ section.settings.delay }}"
+  data-section-id="{{ section.id }}"
+>
+  <dialog
+    ref="dialog"
+    class="welcome-popup dialog-modal color-{{ section.settings.color_scheme }}"
+    aria-labelledby="WelcomePopupHeading-{{ section.id }}"
+  >
+
+    <div class="welcome-popup__banner color-{{ section.settings.banner_color_scheme }}">
+      <button
+        type="button"
+        class="button-unstyled welcome-popup__close"
+        on:click="/closeDialog"
+        aria-label="{{ 'accessibility.close_dialog' | t }}"
+      >
+        <span
+          class="svg-wrapper"
+          aria-hidden="true"
+        >
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </span>
+      </button>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="welcome-popup__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2
+        id="WelcomePopupHeading-{{ section.id }}"
+        class="welcome-popup__heading h2"
+      >
+        {{- section.settings.heading | escape -}}
+      </h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="welcome-popup__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="welcome-popup__body">
+      {%- if section.settings.code != blank -%}
+        <copy-to-clipboard-component
+          class="welcome-popup__code"
+          text-to-copy="{{ code }}"
+        >
+          <span class="welcome-popup__code-text">{{ code }}</span>
+          <button
+            type="button"
+            class="button button-secondary welcome-popup__copy"
+            on:click="/copyToClipboard"
+          >
+            {{- 'phone_case.copy_code' | t -}}
+          </button>
+          <span
+            class="visually-hidden"
+            ref="copySuccessMessage"
+            role="status"
+          >
+            {{- 'phone_case.code_copied' | t -}}
+          </span>
+        </copy-to-clipboard-component>
+      {%- endif -%}
+      {%- if section.settings.terms != blank -%}
+        <p class="welcome-popup__terms">{{ section.settings.terms | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a
+          class="button welcome-popup__cta"
+          href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+        >
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+      <button
+        type="button"
+        class="button-unstyled welcome-popup__dismiss"
+        on:click="/closeDialog"
+      >
+        {{- 'phone_case.no_thanks' | t -}}
+      </button>
+    </div>
+  </dialog>
+</welcome-popup-component>
+
+{% stylesheet %}
+  /* Doubled class beats the full-screen mobile rule on .dialog-modal. */
+  .welcome-popup.dialog-modal {
+    width: min(calc(100vw - 32px), 420px);
+    max-width: none;
+    height: fit-content;
+    margin: auto;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: var(--style-border-radius-popover, 16px);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .welcome-popup::backdrop {
+    background-color: rgb(0 0 0 / 0.55);
+  }
+
+  /* The shared slide animation pins margin-top to 0, which would undo the centering. */
+  .welcome-popup.dialog-modal[open] {
+    animation: welcomePopupIn var(--animation-speed) var(--animation-easing) forwards;
+  }
+
+  .welcome-popup.dialog-modal.dialog-closing {
+    animation: welcomePopupOut var(--animation-speed) var(--animation-easing) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-popup.dialog-modal[open],
+    .welcome-popup.dialog-modal.dialog-closing {
+      animation-duration: 1ms;
+    }
+  }
+
+  @keyframes welcomePopupIn {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes welcomePopupOut {
+    to {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+
+  .welcome-popup__close {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+  }
+
+  .welcome-popup__close .svg-wrapper {
+    width: 16px;
+    height: 16px;
+  }
+
+  .welcome-popup__banner {
+    position: relative;
+    padding-block: 32px 24px;
+    padding-inline: 24px;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    text-align: center;
+  }
+
+  .welcome-popup__eyebrow,
+  .welcome-popup__subheading,
+  .welcome-popup__heading {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .welcome-popup__heading {
+    margin-block: 4px;
+    color: var(--color-foreground-heading, var(--color-foreground));
+  }
+
+  .welcome-popup__body {
+    display: grid;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .welcome-popup__code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 10px 10px 16px;
+    border: 2px dashed rgb(var(--color-foreground-rgb) / var(--opacity-30));
+    border-radius: var(--style-border-radius-inputs, 8px);
+  }
+
+  .welcome-popup__code-text {
+    font-size: var(--font-size--h4, 1.5rem);
+    font-weight: var(--font-weight-bold, 700);
+    letter-spacing: 0.08em;
+  }
+
+  .welcome-popup__copy {
+    min-height: 40px;
+    padding-block: 6px;
+    padding-inline: 16px;
+  }
+
+  .welcome-popup__terms {
+    margin: 0;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    font-size: var(--font-size--xs, 0.75rem);
+  }
+
+  .welcome-popup__cta {
+    width: 100%;
+  }
+
+  .welcome-popup__dismiss {
+    justify-self: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:phone_case.welcome_popup",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:phone_case.eyebrow",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:phone_case.heading",
+      "default": "10% off your order"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:phone_case.subheading",
+      "default": "On orders of ₹600 or more"
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "t:phone_case.code",
+      "default": "NEW10"
+    },
+    {
+      "type": "text",
+      "id": "terms",
+      "label": "t:phone_case.terms",
+      "default": "One use per customer. Can't be combined with other codes."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:phone_case.button_label",
+      "default": "Shop by model"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:phone_case.button_link"
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "t:phone_case.delay",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "default": 3
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "banner_color_scheme",
+      "label": "t:phone_case.banner_color_scheme",
+      "default": "scheme-5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:phone_case.welcome_popup"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

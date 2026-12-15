@@ -8,6 +8,29 @@
  * ------------------------------------------------------------
  */
 {
+  "phone_case": {
+    "no_thanks": "No thanks",
+    "model_count": {
+      "one": "{{ count }} model",
+      "other": "{{ count }} models"
+    },
+    "brand": "Brand",
+    "model": "Model",
+    "photo": "Photo",
+    "note": "Note",
+    "price_savings": "Save {{ amount }} ({{ percent }}%)",
+    "copy_code": "Copy",
+    "code_copied": "Code copied",
+    "code_label": "Code: {{ code }}",
+    "promo_nudge": "Add {{ amount }} more to qualify",
+    "photo_too_large": "Please choose a file up to {{ size }} MB.",
+    "from_price": "From {{ price }}",
+    "preview": "Preview",
+    "add_to_bag": "Add to bag",
+    "home": "Home",
+    "shop": "Shop",
+    "mobile_tab_bar": "Mobile navigation"
+  },
   "blocks": {
     "load_video": "동영상 로드: {{ description }}",
     "sold_out": "품절",
