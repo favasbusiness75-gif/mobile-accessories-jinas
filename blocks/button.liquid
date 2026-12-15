@@ -44,6 +44,23 @@
       "default": "button"
     },
     {
+      "type": "select",
+      "id": "button_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "",
+          "label": "t:options.default"
+        },
+        {
+          "value": "small",
+          "label": "t:options.small"
+        }
+      ],
+      "default": "",
+      "visible_if": "{{ block.settings.style_class != 'link' }}"
+    },
+    {
       "type": "header",
       "content": "t:content.size"
     },

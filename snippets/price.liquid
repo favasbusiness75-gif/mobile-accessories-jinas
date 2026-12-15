@@ -5,6 +5,7 @@
   @param {product} product_resource - The product to render
   @param {boolean} [show_unit_price] - Whether to show the unit price
   @param {boolean} [show_sale_price_first] - Whether to show the sale price first
+  @param {boolean} [show_savings] - Whether to show the amount and percent saved on sale
 {%- enddoc -%}
 
 {%- liquid
@@ -17,6 +18,9 @@
   assign show_compare_price = false
   if compare_at_price > price
     assign show_compare_price = true
+    assign savings = compare_at_price | minus: price
+    assign savings_percent = savings | times: 100.0 | divided_by: compare_at_price | round
+    assign savings = savings | money
   endif
 
   if product_resource == blank
@@ -124,6 +128,11 @@
           <span class="price-item--sale price">{{ price | default: '&nbsp;' }}</span>
         </span>
       {% endif %}
+      {%- if show_savings and show_compare_price -%}
+        <span class="price__savings">
+          {{- 'phone_case.price_savings' | t: amount: savings, percent: savings_percent -}}
+        </span>
+      {%- endif -%}
     </div>
   {% endif %}
   {%- if selected_variant.unit_price and show_unit_price %}
@@ -145,3 +154,12 @@
     {{- 'content.volume_pricing_available' | t -}}
   </small>
 {%- endif -%}
+
+{% stylesheet %}
+  .price__savings {
+    display: block;
+    color: var(--color-success);
+    font-size: 0.875em;
+    font-weight: var(--font-weight-bold, 600);
+  }
+{% endstylesheet %}

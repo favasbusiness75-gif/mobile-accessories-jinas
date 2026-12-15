@@ -6,8 +6,44 @@
   {% render 'text', fallback_text: collection_title, block: block %}
 {% elsif closest.collection != blank %}
   {% assign collection_title = '<p>' | append: closest.collection.title | append: '</p>' %}
+  {%- if block.settings.show_model_count -%}
+    {%- liquid
+      # Count the matching brand's models in the phone models theme setting.
+      assign model_count = 0
+      assign title_key = closest.collection.title | downcase | strip
+      assign lines = settings.device_models | newline_to_br | split: '<br />'
+      for line in lines
+        assign parts = line | split: ':'
+        assign brand = parts.first | strip
+        if parts.size > 1 and brand != blank
+          assign brand_key = brand | downcase
+          assign brand_handle = brand | handleize
+          if brand_key == title_key or brand_handle == closest.collection.handle
+            assign models = parts.last | split: ','
+            for model in models
+              assign model = model | strip
+              if model != blank
+                assign model_count = model_count | plus: 1
+              endif
+            endfor
+            break
+          endif
+        endif
+      endfor
+    -%}
+    {%- if model_count > 0 -%}
+      {%- capture count_text -%}<p class="collection-title__count"><small>{{ 'phone_case.model_count' | t: count: model_count }}</small></p>{%- endcapture -%}
+      {% assign collection_title = collection_title | append: count_text %}
+    {%- endif -%}
+  {%- endif -%}
   {% render 'text', fallback_text: collection_title, block: block %}
 {% endif %}
+
+{% stylesheet %}
+  .collection-title__count {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -17,6 +53,12 @@
     {
       "type": "paragraph",
       "content": "t:content.resource_reference_collection_title"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_model_count",
+      "label": "t:phone_case.show_model_count",
+      "default": false
     },
     {
       "type": "header",

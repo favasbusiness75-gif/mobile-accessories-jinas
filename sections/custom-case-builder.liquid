@@ -1,0 +1,344 @@
+{% comment %}
+  Section contract.
+  Custom case builder: the shopper uploads a photo, picks a phone model and adds the chosen
+  custom case product to the cart. The photo, model and note are sent as line item properties
+  through a native multipart product form, so the builder works without JavaScript.
+  @example
+  <!-- Add the "Custom case builder" section and pick a one-variant custom case product. -->
+{% endcomment %}
+
+{%- liquid
+  assign case_product = section.settings.product
+  assign case_variant = case_product.selected_or_first_available_variant
+  assign form_id = 'CaseBuilderForm-' | append: section.id
+  assign first_model = settings.device_models | newline_to_br | split: '<br />' | first | split: ':' | last | split: ',' | first | strip
+  assign from_price = case_product.price_min | money
+-%}
+
+<script
+  src="{{ 'case-builder.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<section
+  class="case-builder section section--page-width color-{{ section.settings.color_scheme }} spacing-style"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <case-builder-component
+    class="case-builder__layout"
+    data-max-size="{{ section.settings.max_size }}"
+    data-size-error="{{ 'phone_case.photo_too_large' | t: size: section.settings.max_size | escape }}"
+  >
+    <div class="case-builder__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <figure class="case-builder__preview">
+      <div class="case-builder__phone">
+        <img
+          ref="previewImage"
+          alt=""
+          width="390"
+          height="844"
+          hidden
+        >
+        <span
+          class="case-builder__file-name"
+          ref="fileName"
+        ></span>
+      </div>
+      <figcaption>
+        {{ 'phone_case.preview' | t }} ·
+        <span ref="previewModel">{{ first_model | escape }}</span>
+      </figcaption>
+    </figure>
+
+    {%- if case_product != blank -%}
+      {%- form 'product', case_product, id: form_id, class: 'case-builder__form' -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ case_variant.id }}"
+        >
+        <ol class="case-builder__steps">
+          <li class="case-builder__step">
+            <h3 class="h5">{{ section.settings.step_photo | escape }}</h3>
+            <label
+              class="button case-builder__upload"
+              for="{{ form_id }}-photo"
+            >
+              {{- section.settings.upload_label | escape -}}
+            </label>
+            <input
+              id="{{ form_id }}-photo"
+              class="case-builder__file"
+              type="file"
+              name="properties[{{ 'phone_case.photo' | t | escape }}]"
+              accept="image/jpeg,image/png,image/webp,application/pdf"
+              required
+            >
+            {%- if section.settings.photo_hint != blank -%}
+              <p class="case-builder__hint">{{ section.settings.photo_hint | escape }}</p>
+            {%- endif -%}
+          </li>
+
+          <li class="case-builder__step">
+            <h3 class="h5">{{ section.settings.step_phone | escape }}</h3>
+            {% render 'device-picker', id_prefix: form_id %}
+          </li>
+
+          <li class="case-builder__step">
+            <h3 class="h5">{{ section.settings.step_bag | escape }}</h3>
+            <p class="case-builder__product">
+              <span>{{ case_product.title | escape }}</span>
+              <span>{{ 'phone_case.from_price' | t: price: from_price }}</span>
+            </p>
+            <label
+              class="case-builder__hint"
+              for="{{ form_id }}-note"
+            >
+              {{- section.settings.note_label | escape -}}
+            </label>
+            <textarea
+              id="{{ form_id }}-note"
+              class="field__input"
+              name="properties[{{ 'phone_case.note' | t | escape }}]"
+              rows="2"
+              maxlength="250"
+            ></textarea>
+            <button
+              type="submit"
+              class="button case-builder__submit"
+              {% unless case_variant.available %}
+                disabled
+              {% endunless %}
+            >
+              {%- if case_variant.available -%}
+                {{- 'phone_case.add_to_bag' | t -}}
+              {%- else -%}
+                {{- 'content.product_badge_sold_out' | t -}}
+              {%- endif -%}
+            </button>
+          </li>
+        </ol>
+      {%- endform -%}
+    {%- endif -%}
+  </case-builder-component>
+</section>
+
+{% stylesheet %}
+  .case-builder__layout {
+    display: grid;
+    gap: var(--gap-xl, 32px);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media screen and (min-width: 750px) {
+    .case-builder__layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+    }
+
+    .case-builder__intro {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .case-builder__preview {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .case-builder__phone {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, 260px);
+    aspect-ratio: 9 / 19.5;
+    overflow: hidden;
+    border: 8px solid var(--color-foreground);
+    border-radius: 40px;
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-10));
+  }
+
+  .case-builder__phone img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .case-builder__file-name {
+    padding: 16px;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .case-builder__steps {
+    display: grid;
+    gap: var(--gap-lg, 24px);
+    margin: 0;
+    padding-inline-start: 1.25em;
+  }
+
+  .case-builder__step {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .case-builder__step h3 {
+    margin: 0;
+  }
+
+  .case-builder__upload {
+    justify-self: start;
+    cursor: pointer;
+  }
+
+  /* Keep the native input focusable and in the form's validation flow. */
+  .case-builder__file {
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    position: absolute;
+  }
+
+  .case-builder__step:has(.case-builder__file:focus-visible) .case-builder__upload {
+    outline: var(--focus-outline-width, 2px) solid currentcolor;
+    outline-offset: var(--focus-outline-offset, 2px);
+  }
+
+  .case-builder__hint {
+    margin: 0;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    font-size: var(--font-size--sm, 0.875rem);
+  }
+
+  .case-builder__product {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    font-weight: var(--font-weight-bold, 600);
+  }
+
+  .case-builder__submit {
+    width: 100%;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:phone_case.case_builder",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:phone_case.product"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:phone_case.heading",
+      "default": "Your photo. Your case."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:phone_case.text",
+      "default": "<p>Upload any photo and see it on your phone's case right away. We print it just for you.</p>"
+    },
+    {
+      "type": "text",
+      "id": "step_photo",
+      "label": "t:phone_case.step_photo",
+      "default": "Add your photo"
+    },
+    {
+      "type": "text",
+      "id": "upload_label",
+      "label": "t:phone_case.upload_label",
+      "default": "Upload photo"
+    },
+    {
+      "type": "text",
+      "id": "photo_hint",
+      "label": "t:phone_case.photo_hint",
+      "default": "JPG, PNG, WEBP or PDF, up to 15 MB. Clear, high resolution photos print best."
+    },
+    {
+      "type": "range",
+      "id": "max_size",
+      "label": "t:phone_case.max_size",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "MB",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "step_phone",
+      "label": "t:phone_case.step_phone",
+      "default": "Choose your phone"
+    },
+    {
+      "type": "text",
+      "id": "step_bag",
+      "label": "t:phone_case.step_bag",
+      "default": "Add to bag"
+    },
+    {
+      "type": "text",
+      "id": "note_label",
+      "label": "t:phone_case.note_label",
+      "default": "Add a note for us (optional)"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:phone_case.case_builder",
+      "category": "t:categories.products"
+    }
+  ]
+}
+{% endschema %}

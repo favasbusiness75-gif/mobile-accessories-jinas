@@ -1,0 +1,201 @@
+{% comment %}
+  Section contract.
+  Fixed bottom navigation on small screens: Home, Shop, Search, Cart and Account.
+  The cart count reuses the theme's cart-icon component so it updates after cart changes.
+  @example
+  <!-- Lives in the footer group; choose the Shop link in the section settings. -->
+{% endcomment %}
+
+<script
+  type="module"
+  src="{{ 'cart-icon.js' | asset_url }}"
+  fetchpriority="low"
+></script>
+
+<nav
+  class="mobile-tab-bar color-{{ section.settings.color_scheme }}"
+  aria-label="{{ 'phone_case.mobile_tab_bar' | t }}"
+>
+  <a
+    href="{{ routes.root_url }}"
+    class="mobile-tab-bar__link"
+    {% if template.name == 'index' %}
+      aria-current="page"
+    {% endif %}
+  >
+    <span
+      class="svg-wrapper"
+      aria-hidden="true"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="M3 9 10 3l7 6v8h-4.5v-5h-5v5H3z"/>
+      </svg>
+    </span>
+    {{ 'phone_case.home' | t }}
+  </a>
+  <a
+    href="{{ section.settings.shop_link | default: routes.all_products_collection_url }}"
+    class="mobile-tab-bar__link"
+  >
+    <span
+      class="svg-wrapper"
+      aria-hidden="true"
+    >
+      {{- 'icon-grid-default.svg' | inline_asset_content -}}
+    </span>
+    {{ 'phone_case.shop' | t }}
+  </a>
+  <a
+    href="{{ routes.search_url }}"
+    class="mobile-tab-bar__link"
+  >
+    <span
+      class="svg-wrapper"
+      aria-hidden="true"
+    >
+      {{- 'icon-search.svg' | inline_asset_content -}}
+    </span>
+    {{ 'content.search' | t }}
+  </a>
+  <a
+    href="{{ routes.cart_url }}"
+    class="mobile-tab-bar__link"
+  >
+    <cart-icon class="mobile-tab-bar__cart">
+      <span
+        class="svg-wrapper"
+        aria-hidden="true"
+      >
+        {{- 'icon-cart.svg' | inline_asset_content -}}
+      </span>
+      <span
+        ref="cartBubble"
+        class="mobile-tab-bar__count{% if cart == empty %} visually-hidden{% endif %}"
+      >
+        <span ref="cartBubbleText">
+          <span
+            ref="cartBubbleCount"
+            class="{% if cart == empty %}hidden{% endif %}"
+          >
+            {{- cart.item_count -}}
+          </span>
+        </span>
+      </span>
+    </cart-icon>
+    {{ 'content.cart_title' | t }}
+  </a>
+  {%- if shop.customer_accounts_enabled -%}
+    <a
+      href="{{ routes.account_url }}"
+      class="mobile-tab-bar__link"
+    >
+      <span
+        class="svg-wrapper"
+        aria-hidden="true"
+      >
+        {{- 'icon-account.svg' | inline_asset_content -}}
+      </span>
+      {{ 'content.account_title' | t }}
+    </a>
+  {%- endif -%}
+</nav>
+
+{% stylesheet %}
+  .mobile-tab-bar {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    body {
+      padding-block-end: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    .mobile-tab-bar {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: var(--layer-sticky, 10);
+      display: flex;
+      padding-block-end: env(safe-area-inset-bottom);
+      background-color: var(--color-background);
+      border-block-start: var(--style-border-width, 1px) solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    }
+  }
+
+  .mobile-tab-bar__link {
+    flex: 1 1 0;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 64px;
+    color: var(--color-foreground);
+    font-size: 0.6875rem;
+    text-decoration: none;
+  }
+
+  .mobile-tab-bar__link[aria-current='page'] {
+    font-weight: var(--font-weight-bold, 600);
+  }
+
+  .mobile-tab-bar__link .svg-wrapper,
+  .mobile-tab-bar__link svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobile-tab-bar__cart {
+    position: relative;
+    display: block;
+  }
+
+  .mobile-tab-bar__count {
+    position: absolute;
+    inset-block-start: -6px;
+    inset-inline-end: -10px;
+    min-width: 16px;
+    padding-inline: 3px;
+    border: 1px solid var(--color-foreground);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--color-foreground);
+    font-size: 0.625rem;
+    line-height: 16px;
+    text-align: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:phone_case.mobile_tab_bar",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "t:phone_case.shop_link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:phone_case.mobile_tab_bar"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

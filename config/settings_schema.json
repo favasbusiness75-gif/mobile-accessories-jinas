@@ -2284,5 +2284,17 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "t:phone_case.device_models",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "device_models",
+        "label": "t:phone_case.device_models",
+        "info": "t:phone_case.device_models_info",
+        "default": "Apple: iPhone 18 Pro Max, iPhone 18 Pro, iPhone 17 Pro Max, iPhone 17 Pro, iPhone 17, iPhone 16 Pro Max, iPhone 16 Pro, iPhone 16, iPhone 15 Pro Max, iPhone 15 Pro, iPhone 15, iPhone 14 Pro Max, iPhone 14 Pro, iPhone 14, iPhone 13 Pro Max, iPhone 13 Pro, iPhone 13\nSamsung: Galaxy S25 Ultra, Galaxy S25+, Galaxy S25, Galaxy S24 Ultra, Galaxy S24, Galaxy S23 Ultra, Galaxy S23\nVivo: V40, V30, Y200\nOPPO: Reno 12, Reno 11, F27\nRedmi: Note 14 Pro+, Note 14 Pro, Note 13 Pro+, Note 13 Pro\nOnePlus: OnePlus 13"
+      }
+    ]
   }
 ]

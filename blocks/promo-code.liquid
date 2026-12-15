@@ -1,0 +1,144 @@
+{%- doc -%}
+  Renders a promo message with a copyable discount code.
+  While the cart total is below the minimum order amount, it shows how much more is needed.
+{%- enddoc -%}
+
+{%- liquid
+  assign block_settings = block.settings
+  assign threshold = block_settings.threshold | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  assign remaining_money = remaining | money
+  assign code = block_settings.code | escape
+-%}
+
+<script
+  src="{{ 'copy-to-clipboard.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<div
+  class="promo-code spacing-style"
+  style="{% render 'spacing-style', settings: block_settings %}"
+  {{ block.shopify_attributes }}
+>
+  {%- if block_settings.text != blank -%}
+    <p class="promo-code__text">{{ block_settings.text }}</p>
+  {%- endif -%}
+  {%- if block_settings.code != blank -%}
+    <copy-to-clipboard-component
+      class="promo-code__row"
+      text-to-copy="{{ block_settings.code | escape }}"
+    >
+      <span>
+        {{- 'phone_case.code_label' | t: code: code -}}
+        {%- if threshold > 0 and remaining > 0 %}
+          · {{ 'phone_case.promo_nudge' | t: amount: remaining_money }}
+        {%- endif -%}
+      </span>
+      <button
+        type="button"
+        class="button button-secondary promo-code__button"
+        on:click="/copyToClipboard"
+      >
+        {{- 'phone_case.copy_code' | t -}}
+      </button>
+      <span
+        class="visually-hidden"
+        ref="copySuccessMessage"
+        role="status"
+      >
+        {{- 'phone_case.code_copied' | t -}}
+      </span>
+    </copy-to-clipboard-component>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .promo-code {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: var(--style-border-width, 1px) dashed rgb(var(--color-foreground-rgb) / var(--opacity-30));
+    border-radius: var(--style-border-radius-inputs, 8px);
+    min-width: 0;
+  }
+
+  .promo-code__text {
+    margin: 0;
+    font-weight: var(--font-weight-bold, 600);
+  }
+
+  .promo-code__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--font-size--sm, 0.875rem);
+  }
+
+  .promo-code__button {
+    min-height: 36px;
+    padding-block: 4px;
+    padding-inline: 14px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:phone_case.promo_code",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:phone_case.text",
+      "default": "Extra 10% off on orders of ₹600+"
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "t:phone_case.code",
+      "default": "NEW10"
+    },
+    {
+      "type": "number",
+      "id": "threshold",
+      "label": "t:phone_case.threshold",
+      "info": "t:phone_case.threshold_info",
+      "default": 600
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:phone_case.promo_code",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

@@ -135,7 +135,7 @@
                   "settings": {
                     "show_sale_price_first": true,
                     "show_installments": false,
-                    "show_tax_info": false,
+                    "show_tax_info": true,
                     "type_preset": "paragraph",
                     "width": "100%",
                     "alignment": "left",
@@ -148,7 +148,8 @@
                     "padding-block-start": 4,
                     "padding-block-end": 0,
                     "padding-inline-start": 0,
-                    "padding-inline-end": 0
+                    "padding-inline-end": 0,
+                    "show_savings": true
                   },
                   "blocks": {}
                 }
@@ -278,7 +279,9 @@
                       "blocks": {}
                     }
                   },
-                  "block_order": ["compatibility_text"]
+                  "block_order": [
+                    "compatibility_text"
+                  ]
                 },
                 "specs_row": {
                   "type": "_accordion-row",
@@ -298,7 +301,9 @@
                       "blocks": {}
                     }
                   },
-                  "block_order": ["specs_text"]
+                  "block_order": [
+                    "specs_text"
+                  ]
                 },
                 "care_row": {
                   "type": "_accordion-row",
@@ -318,7 +323,9 @@
                       "blocks": {}
                     }
                   },
-                  "block_order": ["care_text"]
+                  "block_order": [
+                    "care_text"
+                  ]
                 }
               },
               "block_order": [
@@ -326,13 +333,43 @@
                 "specs_row",
                 "care_row"
               ]
+            },
+            "promo_code": {
+              "type": "promo-code",
+              "settings": {}
+            },
+            "device_picker": {
+              "type": "device-picker",
+              "settings": {}
+            },
+            "trust_text": {
+              "type": "text",
+              "name": "Trust",
+              "settings": {
+                "text": "<p>Cash on delivery · Secure checkout · Pay online, save ₹40</p>",
+                "type_preset": "paragraph",
+                "width": "100%"
+              }
+            },
+            "fit_help": {
+              "type": "text",
+              "name": "Fit help",
+              "settings": {
+                "text": "<p>Not sure it fits your phone? <a href=\"/pages/contact\">Ask us</a></p>",
+                "type_preset": "paragraph",
+                "width": "100%"
+              }
             }
           },
           "block_order": [
             "group_icgrde",
+            "promo_code",
             "divider_VJhene",
             "variant_picker_R3rGDr",
+            "device_picker",
             "buy_buttons_eYQEYi",
+            "trust_text",
+            "fit_help",
             "text_aEtTtq",
             "product_accordions"
           ]
@@ -456,7 +493,8 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "show_savings": true
               },
               "blocks": {}
             }
