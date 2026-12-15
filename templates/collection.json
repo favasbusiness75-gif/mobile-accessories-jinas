@@ -12,30 +12,11 @@
       "type": "section",
       "blocks": {
         "text_tqQTNE": {
-          "type": "text",
+          "type": "custom-liquid",
           "name": "Title",
           "settings": {
-            "text": "<h1>{{ closest.collection.title }}</h1>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-primary--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "custom_liquid": "{%- if current_tags.size == 1 -%}<h1 class=\"h2\">{{ current_tags.first | escape }}</h1>{%- else -%}<h1 class=\"h2\">{{ collection.title | escape }}</h1>{%- endif -%}"
+          }
         },
         "text_twGGkJ": {
           "type": "text",

@@ -21,8 +21,8 @@
           if brand_key == title_key or brand_handle == closest.collection.handle
             assign models = parts.last | split: ','
             for model in models
-              assign model = model | strip
-              if model != blank
+              assign model_name = model | strip
+              if model_name != blank
                 assign model_count = model_count | plus: 1
               endif
             endfor

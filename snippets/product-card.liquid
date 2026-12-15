@@ -36,6 +36,16 @@
 
   # Logic to determine which variant URL to use (matching swatch selection logic)
   assign variant_to_link = product.selected_or_first_available_variant
+  assign product_card_url = variant_to_link.url
+  # On a model listing (collection filtered by a model tag) open the product with that model preselected.
+  if template.name == 'collection' and current_tags.size == 1
+    assign model_param = current_tags.first | url_encode
+    if product_card_url contains '?'
+      assign product_card_url = product_card_url | append: '&model=' | append: model_param
+    else
+      assign product_card_url = product_card_url | append: '?model=' | append: model_param
+    endif
+  endif
 
   if settings.transition_to_main_product
     assign featured_image = variant_to_link.featured_image
@@ -72,7 +82,7 @@
   <a
     id="{{ product_card_id | md5 }}"
     {% unless onboarding %}
-      href="{{ variant_to_link.url }}"
+      href="{{ product_card_url }}"
     {% endunless %}
     class="product-card__link"
     ref="productCardLink"

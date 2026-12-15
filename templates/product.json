@@ -152,9 +152,19 @@
                     "show_savings": true
                   },
                   "blocks": {}
+                },
+                "breadcrumb": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><a href=\"/\">Home</a> › <a href=\"/collections/all\">Products</a> › {{ closest.product.title }}</p>",
+                    "type_preset": "custom",
+                    "width": "100%",
+                    "font_size": "0.8125rem"
+                  }
                 }
               },
               "block_order": [
+                "breadcrumb",
                 "text_xrnftG",
                 "price_tVjtKg"
               ]
@@ -343,22 +353,356 @@
               "settings": {}
             },
             "trust_text": {
-              "type": "text",
-              "name": "Trust",
+              "type": "group",
               "settings": {
-                "text": "<p>Cash on delivery · Secure checkout · Pay online, save ₹40</p>",
-                "type_preset": "paragraph",
-                "width": "100%"
-              }
+                "open_in_new_tab": false,
+                "content_direction": "row",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 8,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "cod": {
+                  "type": "group",
+                  "settings": {
+                    "open_in_new_tab": false,
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "center",
+                    "align_baseline": false,
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "gap": 6,
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "custom_height": 100,
+                    "inherit_color_scheme": false,
+                    "color_scheme": "scheme-2",
+                    "background_media": "none",
+                    "video_position": "cover",
+                    "background_image_position": "cover",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 12,
+                    "toggle_overlay": false,
+                    "overlay_color": "#00000026",
+                    "overlay_style": "solid",
+                    "gradient_direction": "to top",
+                    "padding-block-start": 12,
+                    "padding-block-end": 12,
+                    "padding-inline-start": 6,
+                    "padding-inline-end": 6
+                  },
+                  "blocks": {
+                    "icon": {
+                      "type": "icon",
+                      "settings": {
+                        "icon": "box",
+                        "width": 20
+                      }
+                    },
+                    "label": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Cash on delivery</p>",
+                        "type_preset": "custom",
+                        "width": "100%",
+                        "font_size": "0.75rem",
+                        "alignment": "center"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "icon",
+                    "label"
+                  ]
+                },
+                "secure": {
+                  "type": "group",
+                  "settings": {
+                    "open_in_new_tab": false,
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "center",
+                    "align_baseline": false,
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "gap": 6,
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "custom_height": 100,
+                    "inherit_color_scheme": false,
+                    "color_scheme": "scheme-2",
+                    "background_media": "none",
+                    "video_position": "cover",
+                    "background_image_position": "cover",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 12,
+                    "toggle_overlay": false,
+                    "overlay_color": "#00000026",
+                    "overlay_style": "solid",
+                    "gradient_direction": "to top",
+                    "padding-block-start": 12,
+                    "padding-block-end": 12,
+                    "padding-inline-start": 6,
+                    "padding-inline-end": 6
+                  },
+                  "blocks": {
+                    "icon": {
+                      "type": "icon",
+                      "settings": {
+                        "icon": "lock",
+                        "width": 20
+                      }
+                    },
+                    "label": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Secure checkout</p>",
+                        "type_preset": "custom",
+                        "width": "100%",
+                        "font_size": "0.75rem",
+                        "alignment": "center"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "icon",
+                    "label"
+                  ]
+                },
+                "save": {
+                  "type": "group",
+                  "settings": {
+                    "open_in_new_tab": false,
+                    "content_direction": "column",
+                    "vertical_on_mobile": true,
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "center",
+                    "align_baseline": false,
+                    "horizontal_alignment_flex_direction_column": "center",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "gap": 6,
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "custom_height": 100,
+                    "inherit_color_scheme": false,
+                    "color_scheme": "scheme-2",
+                    "background_media": "none",
+                    "video_position": "cover",
+                    "background_image_position": "cover",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 12,
+                    "toggle_overlay": false,
+                    "overlay_color": "#00000026",
+                    "overlay_style": "solid",
+                    "gradient_direction": "to top",
+                    "padding-block-start": 12,
+                    "padding-block-end": 12,
+                    "padding-inline-start": 6,
+                    "padding-inline-end": 6
+                  },
+                  "blocks": {
+                    "icon": {
+                      "type": "icon",
+                      "settings": {
+                        "icon": "price_tag",
+                        "width": 20
+                      }
+                    },
+                    "label": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Pay online, save ₹40</p>",
+                        "type_preset": "custom",
+                        "width": "100%",
+                        "font_size": "0.75rem",
+                        "alignment": "center"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "icon",
+                    "label"
+                  ]
+                }
+              },
+              "block_order": [
+                "cod",
+                "secure",
+                "save"
+              ],
+              "name": "Trust"
             },
             "fit_help": {
-              "type": "text",
-              "name": "Fit help",
+              "type": "group",
               "settings": {
-                "text": "<p>Not sure it fits your phone? <a href=\"/pages/contact\">Ask us</a></p>",
-                "type_preset": "paragraph",
-                "width": "100%"
-              }
+                "open_in_new_tab": false,
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 10,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "padding-block-start": 16,
+                "padding-block-end": 16,
+                "padding-inline-start": 16,
+                "padding-inline-end": 16
+              },
+              "blocks": {
+                "fit_text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Not sure it fits your phone?</strong></p><p>Ask us before you order. We reply on WhatsApp and Instagram.</p>",
+                    "type_preset": "rte",
+                    "width": "100%"
+                  }
+                },
+                "fit_buttons": {
+                  "type": "group",
+                  "settings": {
+                    "open_in_new_tab": false,
+                    "content_direction": "row",
+                    "vertical_on_mobile": false,
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "center",
+                    "align_baseline": false,
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "gap": 8,
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fit",
+                    "custom_height": 100,
+                    "inherit_color_scheme": true,
+                    "color_scheme": "",
+                    "background_media": "none",
+                    "video_position": "cover",
+                    "background_image_position": "cover",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 0,
+                    "toggle_overlay": false,
+                    "overlay_color": "#00000026",
+                    "overlay_style": "solid",
+                    "gradient_direction": "to top",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {
+                    "whatsapp": {
+                      "type": "button",
+                      "settings": {
+                        "label": "WhatsApp",
+                        "link": "https://wa.me/",
+                        "open_in_new_tab": true,
+                        "style_class": "button-secondary",
+                        "button_size": "small",
+                        "width": "custom",
+                        "width_mobile": "custom",
+                        "custom_width": 100,
+                        "custom_width_mobile": 100
+                      }
+                    },
+                    "instagram": {
+                      "type": "button",
+                      "settings": {
+                        "label": "Instagram",
+                        "link": "https://www.instagram.com/",
+                        "open_in_new_tab": true,
+                        "style_class": "button-secondary",
+                        "button_size": "small",
+                        "width": "custom",
+                        "width_mobile": "custom",
+                        "custom_width": 100,
+                        "custom_width_mobile": 100
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "whatsapp",
+                    "instagram"
+                  ]
+                }
+              },
+              "block_order": [
+                "fit_text",
+                "fit_buttons"
+              ],
+              "name": "Fit help"
+            },
+            "inventory": {
+              "type": "product-inventory",
+              "settings": {}
             }
           },
           "block_order": [
@@ -367,6 +711,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "device_picker",
+            "inventory",
             "buy_buttons_eYQEYi",
             "trust_text",
             "fit_help",
