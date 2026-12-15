@@ -1,11 +1,13 @@
 import { Component } from '@theme/component';
 
 /**
- * Brand tabs that narrow a phone model select to one brand's option group.
+ * A brand select that narrows the phone model select to one brand's option group.
+ * Without this component the model select shows every brand as an option group.
  *
  * @typedef {object} Refs
  * @property {HTMLSelectElement} select - The model select.
- * @property {HTMLFieldSetElement} [brands] - The brand tabs, hidden until this component runs.
+ * @property {HTMLSelectElement} [brand] - The brand select.
+ * @property {HTMLElement} [brandField] - The brand field, hidden until this component runs.
  *
  * @extends {Component<Refs>}
  */
@@ -14,26 +16,35 @@ class DevicePickerComponent extends Component {
 
   connectedCallback() {
     super.connectedCallback();
-    const { select, brands } = this.refs;
+    const { select, brand, brandField } = this.refs;
 
-    const wanted = new URLSearchParams(window.location.search).get('model')?.toLowerCase();
+    const wanted = (new URLSearchParams(window.location.search).get('model') ?? this.#storedModel())?.toLowerCase();
     const match = wanted ? [...select.options].find((option) => option.value.toLowerCase() === wanted) : undefined;
     if (match) select.value = match.value;
 
     const group = select.selectedOptions[0]?.parentElement;
-    if (!brands || !(group instanceof HTMLOptGroupElement)) return;
+    if (!brand || !brandField || !(group instanceof HTMLOptGroupElement)) return;
 
-    for (const radio of brands.querySelectorAll('input')) radio.checked = radio.value === group.label;
-    brands.hidden = false;
+    brand.value = group.label;
+    brandField.hidden = false;
     this.#filter(group.label, false);
+  }
+
+  /** @returns {string | null} The model chosen on a Shop by model tile this session. */
+  #storedModel() {
+    try {
+      return sessionStorage.getItem('selected-model');
+    } catch {
+      return null;
+    }
   }
 
   /**
    * Shows only the chosen brand's models and selects its first one.
-   * @param {Event} event - The change event from a brand radio.
+   * @param {Event} event - The change event from the brand select.
    */
   selectBrand(event) {
-    if (event.target instanceof HTMLInputElement) this.#filter(event.target.value, true);
+    if (event.target instanceof HTMLSelectElement) this.#filter(event.target.value, true);
   }
 
   /**

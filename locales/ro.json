@@ -9,6 +9,8 @@
  */
 {
   "phone_case": {
+    "all_brands": "All brands",
+    "choose_model": "Choose your model",
     "no_thanks": "No thanks",
     "model_count": {
       "one": "{{ count }} model",

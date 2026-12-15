@@ -214,7 +214,9 @@
     },
     "mobile_tab_bar": {
       "type": "mobile-tab-bar",
-      "settings": {}
+      "settings": {
+        "shop_link": "/#shop-by-model"
+      }
     },
     "welcome_popup": {
       "type": "welcome-popup",

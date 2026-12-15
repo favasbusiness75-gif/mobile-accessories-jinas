@@ -1,0 +1,401 @@
+{% comment %}
+  Section contract.
+  Shop by model: brand tiles, then a model grid for the chosen brand, then a product listing per model.
+  Brands and models come from the `device_models` theme setting. A brand tile links to
+  `#sbm-<brand>`, and CSS `:target` swaps the brand grid for that brand's models, so no JavaScript
+  is needed. A brand logo is the image of the collection whose handle matches the brand (Apple → apple).
+  A model tile opens `/collections/all/<model-tag>`, the products tagged with that exact model name.
+  @example
+  <!-- Link a button to /#shop-by-model to open this section from anywhere on the home page. -->
+{% endcomment %}
+
+{%- liquid
+  assign lines = settings.device_models | newline_to_br | split: '<br />'
+  assign all_url = routes.all_products_collection_url
+-%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<section
+  id="shop-by-model"
+  class="sbm section section--page-width color-{{ section.settings.color_scheme }} spacing-style"
+  style="{% render 'spacing-style', settings: section.settings %}; --sbm-columns-mobile: {{ section.settings.mobile_columns }}; --sbm-columns: {{ section.settings.columns }};"
+>
+  <div class="sbm__brands">
+    <div class="sbm__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sbm__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="h3 sbm__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="sbm__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <ul class="sbm__grid list-unstyled">
+      {%- for line in lines -%}
+        {%- liquid
+          assign parts = line | split: ':'
+          assign brand = parts.first | strip
+          if parts.size < 2 or brand == blank
+            continue
+          endif
+          assign brand_handle = brand | handleize
+          assign logo = collections[brand_handle].featured_image | default: collections[brand_handle].image
+          assign models = parts.last | split: ','
+          assign model_count = 0
+          for model in models
+            assign model_name = model | strip
+            if model_name != blank
+              assign model_count = model_count | plus: 1
+            endif
+          endfor
+        -%}
+        <li>
+          <a
+            class="sbm__tile"
+            href="#sbm-{{ brand_handle }}"
+          >
+            <span class="sbm__logo">
+              {%- if logo != blank -%}
+                {{ logo | image_url: width: 160 | image_tag: width: 80, height: 40, alt: '', loading: 'lazy' }}
+              {%- else -%}
+                <span
+                  class="sbm__initial"
+                  aria-hidden="true"
+                >
+                  {{- brand | slice: 0 | escape -}}
+                </span>
+              {%- endif -%}
+            </span>
+            <span class="sbm__name">{{ brand | escape }}</span>
+            <span class="sbm__count">{{ 'phone_case.model_count' | t: count: model_count }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  {%- for line in lines -%}
+    {%- liquid
+      assign parts = line | split: ':'
+      assign brand = parts.first | strip
+      if parts.size < 2 or brand == blank
+        continue
+      endif
+      assign brand_handle = brand | handleize
+      assign logo = collections[brand_handle].featured_image | default: collections[brand_handle].image
+      assign models = parts.last | split: ','
+      assign model_count = 0
+      for model in models
+        assign model_name = model | strip
+        if model_name != blank
+          assign model_count = model_count | plus: 1
+        endif
+      endfor
+    -%}
+    <div
+      id="sbm-{{ brand_handle }}"
+      class="sbm__panel"
+    >
+      <a
+        class="sbm__back"
+        href="#shop-by-model"
+      >
+        <span
+          class="svg-wrapper"
+          aria-hidden="true"
+        >
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+        {{- 'phone_case.all_brands' | t -}}
+      </a>
+      <div class="sbm__panel-header">
+        <span class="sbm__logo sbm__logo--small">
+          {%- if logo != blank -%}
+            {{ logo | image_url: width: 160 | image_tag: width: 56, height: 28, alt: '', loading: 'lazy' }}
+          {%- else -%}
+            <span aria-hidden="true">{{ brand | slice: 0 | escape }}</span>
+          {%- endif -%}
+        </span>
+        <div>
+          <h2 class="h3 sbm__heading">{{ brand | escape }}</h2>
+          <p class="sbm__text">
+            {{ 'phone_case.choose_model' | t }} · {{ 'phone_case.model_count' | t: count: model_count }}
+          </p>
+        </div>
+      </div>
+      <ul class="sbm__grid list-unstyled">
+        {%- for model in models -%}
+          {%- assign model_name = model | strip -%}
+          {%- if model_name == blank -%}
+            {%- continue -%}
+          {%- endif -%}
+          <li>
+            <a
+              class="sbm__tile sbm__tile--model"
+              href="{{ all_url }}/{{ model_name | handleize }}?model={{ model_name | url_encode }}"
+              data-model="{{ model_name | escape }}"
+            >
+              <span
+                class="sbm__phone"
+                aria-hidden="true"
+              ></span>
+              <span class="sbm__name">{{ model_name | escape }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endfor -%}
+</section>
+
+<script type="module">
+  // Shopify drops ?model= when it redirects an unused tag URL, so keep the choice for the product page.
+  document.getElementById('shop-by-model')?.addEventListener('click', (event) => {
+    const tile = event.target instanceof Element ? event.target.closest('[data-model]') : null;
+    if (tile instanceof HTMLElement && tile.dataset.model) {
+      try {
+        sessionStorage.setItem('selected-model', tile.dataset.model);
+      } catch {}
+    }
+  });
+</script>
+
+{% stylesheet %}
+  .sbm__initial {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-10));
+  }
+
+  .sbm {
+    scroll-margin-block-start: calc(var(--header-height, 0px) + 16px);
+  }
+
+  .sbm__intro {
+    display: grid;
+    gap: 6px;
+    margin-block-end: var(--gap-lg, 24px);
+  }
+
+  .sbm__eyebrow {
+    margin: 0;
+    font-size: var(--font-size--xs, 0.75rem);
+    font-weight: var(--font-weight-bold, 600);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .sbm__heading,
+  .sbm__text {
+    margin: 0;
+  }
+
+  .sbm__text {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+
+  .sbm__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--sbm-columns-mobile, 3), minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .sbm__grid {
+      grid-template-columns: repeat(var(--sbm-columns, 6), minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  .sbm__tile {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    height: 100%;
+    min-width: 0;
+    padding-block: 16px;
+    padding-inline: 8px;
+    border: var(--style-border-width, 1px) solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    border-radius: 16px;
+    color: var(--color-foreground);
+    text-align: center;
+    text-decoration: none;
+    transition: border-color var(--animation-speed, 0.2s) var(--animation-easing, ease);
+  }
+
+  .sbm__tile:hover {
+    border-color: var(--color-foreground);
+  }
+
+  .sbm__logo {
+    display: grid;
+    place-items: center;
+    height: 40px;
+    font-size: var(--font-size--lg, 1.125rem);
+    font-weight: var(--font-weight-bold, 700);
+  }
+
+  .sbm__logo img {
+    max-height: 40px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .sbm__logo--small {
+    width: 56px;
+    height: 56px;
+    border: var(--style-border-width, 1px) solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    border-radius: 14px;
+  }
+
+  .sbm__logo--small img {
+    max-width: 44px;
+    max-height: 28px;
+  }
+
+  .sbm__name {
+    overflow-wrap: anywhere;
+    font-weight: var(--font-weight-bold, 600);
+  }
+
+  .sbm__count {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    font-size: var(--font-size--xs, 0.75rem);
+  }
+
+  .sbm__phone {
+    width: 44px;
+    aspect-ratio: 9 / 19;
+    margin-block-end: 8px;
+    border: 3px solid var(--color-foreground);
+    border-radius: 10px;
+    background: linear-gradient(160deg, rgb(var(--color-foreground-rgb) / var(--opacity-10)), transparent);
+  }
+
+  /* The chosen brand's models replace the brand grid; nothing is targeted by default. */
+  .sbm__panel {
+    display: none;
+    scroll-margin-block-start: calc(var(--header-height, 0px) + 16px);
+  }
+
+  .sbm__panel:target {
+    display: block;
+  }
+
+  .sbm:has(.sbm__panel:target) .sbm__brands {
+    display: none;
+  }
+
+  .sbm__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--color-foreground);
+    font-weight: var(--font-weight-bold, 600);
+    text-decoration: none;
+  }
+
+  .sbm__back .svg-wrapper {
+    width: 12px;
+    height: 12px;
+    rotate: 90deg;
+  }
+
+  .sbm__back .svg-wrapper:dir(rtl) {
+    rotate: -90deg;
+  }
+
+  .sbm__panel-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-block: 8px var(--gap-lg, 20px);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:phone_case.shop_by_model",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:phone_case.eyebrow",
+      "default": "Shop by model"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:phone_case.heading",
+      "default": "Find cases for your phone"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:phone_case.text",
+      "default": "Pick your phone's brand, then your model."
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:settings.columns",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "mobile_columns",
+      "label": "t:settings.mobile_columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:phone_case.shop_by_model",
+      "category": "t:categories.collections"
+    }
+  ]
+}
+{% endschema %}
