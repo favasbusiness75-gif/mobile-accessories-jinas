@@ -1,0 +1,118 @@
+{% comment %}
+  Section contract.
+  Floating WhatsApp chat button. It opens a chat with the number in Theme settings › WhatsApp,
+  prefilled with the default message; on a product page the message names the product.
+  Renders nothing until a number is set.
+  @example
+  <!-- Lives in the footer group; set the number in Theme settings › WhatsApp. -->
+{% endcomment %}
+
+{%- capture whatsapp_url -%}{% render 'whatsapp-url' %}{%- endcapture -%}
+
+{%- if whatsapp_url != blank -%}
+  <a
+    class="whatsapp-button whatsapp-button--{{ section.settings.position }}"
+    href="{{ whatsapp_url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="{{ 'phone_case.chat_whatsapp' | t }}"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {%- render 'icon', icon: 'whatsapp' -%}
+    </svg>
+  </a>
+{%- endif -%}
+
+{% stylesheet %}
+  .whatsapp-button {
+    position: fixed;
+    inset-block-end: calc(20px + env(safe-area-inset-bottom));
+    z-index: var(--layer-sticky, 10);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #25d366;
+    color: #fff;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.2);
+    transition: transform var(--animation-speed, 0.2s) var(--animation-easing, ease);
+  }
+
+  .whatsapp-button:hover {
+    transform: scale(1.06);
+  }
+
+  .whatsapp-button:focus-visible {
+    outline: var(--focus-outline-width, 2px) solid #128c7e;
+    outline-offset: 3px;
+  }
+
+  .whatsapp-button svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .whatsapp-button--right {
+    inset-inline-end: 20px;
+  }
+
+  .whatsapp-button--left {
+    inset-inline-start: 20px;
+  }
+
+  /* Sit above the mobile tab bar. */
+  @media screen and (max-width: 749px) {
+    .whatsapp-button {
+      inset-block-end: calc(80px + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatsapp-button {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:phone_case.whatsapp_button",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:phone_case.whatsapp_button_info"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:settings.position",
+      "options": [
+        {
+          "value": "right",
+          "label": "t:options.right"
+        },
+        {
+          "value": "left",
+          "label": "t:options.left"
+        }
+      ],
+      "default": "right"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:phone_case.whatsapp_button"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

@@ -221,12 +221,19 @@
     "welcome_popup": {
       "type": "welcome-popup",
       "settings": {}
+    },
+    "whatsapp_button": {
+      "type": "whatsapp-button",
+      "settings": {
+        "position": "right"
+      }
     }
   },
   "order": [
     "footer_m9NzUG",
     "footer_utilities_jLGE8U",
     "mobile_tab_bar",
-    "welcome_popup"
+    "welcome_popup",
+    "whatsapp_button"
   ]
 }

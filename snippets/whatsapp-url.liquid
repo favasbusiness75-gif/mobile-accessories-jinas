@@ -1,0 +1,22 @@
+{%- doc -%}
+  Outputs a wa.me chat link for the number in Theme settings › WhatsApp, or nothing when no number is set.
+  On a product page the prefilled message names the product and links to it.
+
+  @example
+  {%- capture whatsapp_url -%}{% render 'whatsapp-url' %}{%- endcapture -%}
+{%- enddoc -%}
+{%- liquid
+  assign number = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+  if number != blank
+    assign message = settings.whatsapp_message
+    if template.name == 'product' and product
+      assign product_link = shop.url | append: product.url
+      assign message = 'phone_case.whatsapp_product_message' | t: product: product.title, url: product_link
+    endif
+    echo 'https://wa.me/' | append: number
+    if message != blank
+      assign encoded_message = message | url_encode
+      echo '?text=' | append: encoded_message
+    endif
+  endif
+-%}

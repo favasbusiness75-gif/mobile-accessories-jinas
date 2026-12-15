@@ -660,17 +660,10 @@
                   },
                   "blocks": {
                     "whatsapp": {
-                      "type": "button",
+                      "type": "custom-liquid",
+                      "name": "WhatsApp",
                       "settings": {
-                        "label": "WhatsApp",
-                        "link": "https://wa.me/",
-                        "open_in_new_tab": true,
-                        "style_class": "button-secondary",
-                        "button_size": "small",
-                        "width": "custom",
-                        "width_mobile": "custom",
-                        "custom_width": 100,
-                        "custom_width_mobile": 100
+                        "custom_liquid": "{%- capture whatsapp_url -%}{% render 'whatsapp-url' %}{%- endcapture -%}{%- if whatsapp_url != blank -%}<a class=\"button-secondary button--small\" style=\"display:flex;justify-content:center;width:100%\" href=\"{{ whatsapp_url }}\" target=\"_blank\" rel=\"noopener noreferrer\">WhatsApp</a>{%- endif -%}"
                       }
                     },
                     "instagram": {
