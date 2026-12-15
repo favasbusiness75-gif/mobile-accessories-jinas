@@ -9,6 +9,8 @@
  */
 {
   "phone_case": {
+    "chat_whatsapp": "Chat with us on WhatsApp",
+    "whatsapp_product_message": "Hi! I have a question about {{ product }}: {{ url }}",
     "all_brands": "All brands",
     "choose_model": "Choose your model",
     "no_thanks": "No thanks",

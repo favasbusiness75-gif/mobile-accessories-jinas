@@ -9,6 +9,12 @@
  */
 {
   "phone_case": {
+    "whatsapp": "WhatsApp",
+    "whatsapp_number": "WhatsApp number",
+    "whatsapp_number_info": "Full number with country code, digits only. Example: 919876543210 for +91 98765 43210. Leave empty to hide WhatsApp buttons.",
+    "whatsapp_message": "Default chat message",
+    "whatsapp_button": "WhatsApp button",
+    "whatsapp_button_info": "Set the number and message in Theme settings › WhatsApp.",
     "shop_by_model": "Shop by model",
     "welcome_popup": "Welcome pop-up",
     "eyebrow": "Eyebrow",
